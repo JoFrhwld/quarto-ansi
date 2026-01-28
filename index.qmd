@@ -1,0 +1,46 @@
+---
+title: "Quarto Ansi"
+format: 
+  html:
+    self-contained: true
+engine: jupyter
+
+---
+
+```{python}
+import re
+```
+
+```{python}
+paragraph = """This is a paragraph.
+This paragraph has multiple lines.
+This paragraph has just one new line between each line."""
+```
+
+```{python}
+print(paragraph)
+```
+
+
+```{python}
+newline_para =  re.sub(
+     r"( para)", 
+     r'\033[31;1;4m' + r'\1' + r'\033[0m',
+     paragraph
+    )
+
+carriage_para = re.sub(
+  r"\n",
+  r"\r",
+  newline_para
+)
+```
+
+
+```{python}
+print(newline_para)
+```
+
+```{python}
+print(carriage_para)
+```
